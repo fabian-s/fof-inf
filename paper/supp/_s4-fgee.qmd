@@ -392,6 +392,15 @@ $\beta$ is `r rng(s5_bp("fgee_ind_vs_reml", "beta", FALSE)$est)`, above one in t
 $G = 40$ (`r rng(s5_bp("fgee_ind_vs_reml", "beta", FALSE)$est[s5_bp("fgee_ind_vs_reml", "beta", FALSE)$G == 40])`).
 For $\alpha$ and $\gamma$, the ratio fGEE/NCV is `r rng(s5_bp("fgee_ind_vs_ncv", c("alpha", "gamma"), c(TRUE, FALSE))$est)`.
 
+These comparisons start the one-step update from the REML fit, so they combine the update itself with
+the difference between REML and the update's cross-validated smoothing parameters. Starting fastFGEE
+from the NCV fit instead separates the two. Simulations by G. Loewinger (personal communication) with
+our functional error correlation, AR(1) correlation between the curves of a subject and 40 subjects
+did this: with one curve per subject, the update started from the NCV fit had 1.48 times the mean
+squared error of the NCV fit for $\beta(s,t)$; with 5 to 100 curves per subject, 0.50 to 0.67 times.
+With one curve per subject, as in our design, the update therefore does not improve on curve-blocked
+NCV; with repeated curves per subject, the longitudinal working correlation improves on it.
+
 ### Plasmode datasets
 
 The plasmode comparison uses the six datasets with independent source curves (observed curves
