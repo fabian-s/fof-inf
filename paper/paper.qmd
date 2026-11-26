@@ -697,7 +697,8 @@ We also evaluated the following constructions.
   on real residual curves, with intervals `r f(cmp_wr("boot_pct", "plasmode"), 1)` times as wide as
   REML + CL2's and a median of `r f(boot_time, 0)` s per analyzed dataset (Supplement S3.2).
 - *Penalized functional GEE* [@LoewingerLevisCuiPereira2025], in the R package fastFGEE (version 0.2.2). Under dependent errors, it improves the surface over REML
-  by less than NCV (mean squared error `r rng(fg_vs_ncv, 1)` times NCV's). Wald intervals from its sandwich covariance cover $\beta(s,t)$ at only `r rng(fgb)`: their
+  by less than NCV (mean squared error `r rng(fg_vs_ncv, 1)` times NCV's). Started from the NCV fit, it improved on NCV
+  in simulations by G. Loewinger only with repeated curves per subject, not with one curve per subject as here (Supplement S3.3). Wald intervals from its sandwich covariance cover $\beta(s,t)$ at only `r rng(fgb)`: their
   standard errors are well below the spread of the estimate (Supplement S3.3).
   Its interface offers a wild-bootstrap critical value for intercepts and scalar effects; we obtained it for the surface and fitted means from an internal
   routine, which is not a documented use of the package. With an independence working correlation and its $t$ adjustment, these intervals for $\beta(s,t)$ were conservative under dependence in the simulation and slightly narrower than
@@ -980,6 +981,11 @@ and its supplement are computed from those summary files. The per-replicate reco
 <https://doi.org/10.5281/zenodo.23916388>. Records of the two cardiology datasets are patient and volunteer
 data and are not shared; only aggregate results are available for them. The other datasets are public
 (Appendix B.2).
+
+# Acknowledgements {.unnumbered}
+
+I thank Gabriel Loewinger for discussions of functional GEE and fastFGEE, and for sharing the simulation
+results cited in Supplement S3.3.
 
 # Use of generative AI {.unnumbered}
 
