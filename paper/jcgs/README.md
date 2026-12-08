@@ -18,7 +18,6 @@ submission as planned, which keeps the single-spaced layout.
 
 ## Before submitting
 
-- Replace `TODO-EMAIL` and `TODO-ORCID` in `paper.qmd` and `TODO-EMAIL` in `cover-letter.qmd`.
 - Confirm the funding statement ("No funding was obtained for this work.") against MCML's requirements.
 - Check the generative-AI statement against the publisher's current policy on AI tools.
 - Decide whether the two non-public datasets need an ethics or data-owner statement.

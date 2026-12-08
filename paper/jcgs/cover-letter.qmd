@@ -24,7 +24,7 @@ format:
 Dr. Fabian Scheipl\
 Department of Statistics, LMU Munich\
 Ludwigstr. 33, 80539 Munich, Germany\
-TODO-EMAIL
+fabian.scheipl@stat.uni-muenchen.de
 
 \hfill December 8, 2026
 
@@ -69,7 +69,7 @@ nine datasets are patient and volunteer data; they and the records derived from 
 large language models; the study design, structural decisions and research directions were developed
 collaboratively between me and these models. The manuscript says so on its title page and in a statement
 before the references. Tables and figures are computed by the archived code from the study's results when the documents
-are rendered, and the numbers in the abstract are checked against those results at each render. I take full responsibility for the content.
+are rendered, and the numbers in the abstract are checked against those results at each render. I checked all text and all results and take full responsibility for the content.
 
 *Length and layout.* The manuscript has 47 single-spaced pages: 24 pages of main text and statements, 3 of
 references, and 20 of appendices (derivation of the covariance, setups of the two studies, computing
