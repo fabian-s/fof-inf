@@ -35,3 +35,4 @@ competitors/fgee/upstream-sim_functional_data.R
 paper/jcgs/submission/
 paper/jcgs/paper-jcgs.*
 paper/paper-jcgs_files/
+paper/*-anonymous*
