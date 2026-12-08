@@ -1012,7 +1012,9 @@ The author reports there are no competing interests to declare.
 
 # Funding {.unnumbered}
 
-No funding was obtained for this work.
+The author is a member of the Munich Center for Machine Learning (MCML), which is funded by the German
+Federal Ministry of Education and Research (BMBF) under Grant No. 01IS18036A. No funding specific to this
+work was obtained.
 
 # Use of generative AI {.unnumbered}
 

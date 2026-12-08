@@ -18,7 +18,7 @@ submission as planned, which keeps the single-spaced layout.
 
 ## Before submitting
 
-- Confirm the funding statement ("No funding was obtained for this work.") against MCML's requirements.
+- Confirm that 01IS18036A is still MCML's current grant number (taken from an older manuscript).
 - Check the generative-AI statement against the publisher's current policy on AI tools.
 - Decide whether the two non-public datasets need an ethics or data-owner statement.
 - In the portal: single-anonymous review; CRediT roles; keywords as in the manuscript.
