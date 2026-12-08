@@ -8,10 +8,15 @@ for f in paper.pdf supplement.pdf jcgs/cover-letter.pdf paper.tex paper.bib; do
   [[ -s "$f" ]] || { echo "missing: $f" >&2; exit 1; }
 done
 ! grep -q "TODO-" paper.tex || echo "WARNING: paper.tex still contains TODO placeholders" >&2
-cp paper.pdf supplement.pdf jcgs/cover-letter.pdf "$out/"
-for f in jcgs/paper-anonymous.pdf jcgs/supplement-anonymous.pdf; do
-  [[ -s "$f" ]] && cp "$f" "$out/" || echo "WARNING: $f missing (run jcgs/build-anon.sh)" >&2
+# the portal accepts only letters, digits and underscores in file names
+cp paper.pdf "$out/paper.pdf"
+cp supplement.pdf "$out/supplement.pdf"
+cp jcgs/cover-letter.pdf "$out/cover_letter.pdf"
+for d in paper supplement; do
+  f="jcgs/$d-anonymous.pdf"
+  [[ -s "$f" ]] && cp "$f" "$out/${d}_anonymous.pdf" || echo "WARNING: $f missing (run jcgs/build-anon.sh)" >&2
 done
-zip -qr "$out/latex-source.zip" paper.tex paper.bib paper_files
-git -C .. archive --format=zip --prefix=fof-inf/ -o "paper/$out/fof-inf-code.zip" HEAD
+zip -qr "$out/latex_source.zip" paper.tex paper.bib paper_files
+git -C .. archive --format=zip --prefix=fof-inf/ -o "paper/$out/fof_inf_code.zip" HEAD
+if ls "$out" | grep -vE '^[A-Za-z0-9_]+\.[a-z]+$'; then echo "invalid file name for the portal" >&2; exit 1; fi
 ls -lh "$out"
