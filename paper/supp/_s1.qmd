@@ -41,7 +41,7 @@ shrinkage are mis-scaled by the factor $N$ (and by $\phi$ if it is dropped).
 
 By @eq-s1-ee the curve scores at the estimate do not sum to zero: $\sum_g \tilde{\mathbf X}_g^\top\mathbf z_g = \mathbf S\hat{\boldsymbol\theta}$.
 Unlike the unpenalized cluster sandwich [@LiangZeger1986], whose curve scores at the estimate sum
-to zero, the meat $\sum_g\mathbf U_g\mathbf U_g^\top$ below is not centred; Proposition S1(b)
+to zero, the meat $\sum_g\mathbf U_g\mathbf U_g^\top$ below is not centered; Proposition S1(b)
 gives the consequence.
 
 ## S1.2 The leverage adjustment
