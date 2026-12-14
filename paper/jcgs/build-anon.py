@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Anonymized versions of paper and supplement for double-anonymous review.
+"""Anonymized versions of paper, appendices and supplement for double-anonymous review.
 
-Writes paper-anonymous.qmd and supplement-anonymous.qmd next to the originals (deleted again by
+Writes paper-anonymous.qmd, appendices-anonymous.qmd and supplement-anonymous.qmd next to the originals (deleted again by
 build-anon.sh after rendering). Every replacement must match exactly once, so the script fails
 when the source text changes.
 """
@@ -45,7 +45,10 @@ s = author_block((here / "supplement.qmd").read_text())
 s = sub(s, "available at <https://doi.org/10.5281/zenodo.23916388>.", "available in a public deposit (link removed for anonymous review).")
 (here / "supplement-anonymous.qmd").write_text(s)
 
-for name, txt in [("paper", p), ("supplement", s)]:
+a = author_block((here / "appendices.qmd").read_text())
+(here / "appendices-anonymous.qmd").write_text(a)
+
+for name, txt in [("paper", p), ("appendices", a), ("supplement", s)]:
     hits = [w for w in ["Fabian", "fabian", "LMU", "MCML", "Munich", "uni-muenchen", "0000-0001", "zenodo", "fabian-s", "Loewinger ("] if w in txt]
     hits += [m for m in re.findall(r"G\. Loewinger|Gabriel|I thank", txt)]
     if hits:

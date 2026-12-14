@@ -94,8 +94,9 @@ these values, not against 0.95.
 The four estimands are the conditional mean $\mathrm E(Y \mid X)$ (*the mean*), the coefficient surface
 $\beta(s,t)$ (or $f(x,t)$ in the smooth-effect settings), the functional intercept $\alpha(t)$ and the
 effect $\gamma(t)$ of the scalar covariate (Section 2.4 of the paper).
+Appendices A to C, which the paper and this supplement cite, are a separate file of the supplementary materials.
 REML + CL2 and NCV + CL2 denote the REML fit or the fit by curve-blocked neighborhood cross-validation
-(NCV, which leaves out whole curves) with the CL2 covariance of Appendix A of the paper (a
+(NCV, which leaves out whole curves) with the CL2 covariance of Appendix A (a
 curve-clustered, leverage-adjusted sandwich plus the smoothing-bias allowance
 $\mathbf V_p - \mathbf V_e$) and normal critical values; model-based intervals use mgcv's
 $\mathbf V_c$ for REML fits and $\mathbf V_p$ for NCV fits, because, in the mgcv build of the study,
@@ -103,7 +104,7 @@ $\mathbf V_c$ of an NCV fit holds only the smoothing-parameter correction and is
 covariance (S6).
 
 The *main factorial* of the simulation crosses family, error process, number of curves $G$ and signal
-level; each block of *extension settings* changes one aspect of it (Appendix B.1 of the paper). The error
+level; each block of *extension settings* changes one aspect of it (Appendix B.1). The error
 processes of the main factorial are independent, rough stationary (an
 exponential correlation with a nugget) and smooth (from DTI residual curves). The signal levels are
 low, default and high ($R^2 = 0.2, 0.5, 0.8$ for Gaussian responses; $\sqrt S = 0.5$ (default) and 1 on
@@ -116,7 +117,7 @@ the REML and NCV values (*midpoint truth*); the *truth source* is the fit that g
 
 # S1 Simulation study {#sec-s2}
 
-The design is described in Appendix B.1 of the paper.
+The design is described in Appendix B.1.
 
 ## S1.1 Coverage per setting
 
@@ -292,7 +293,7 @@ is too small for this term, but they do not exclude local bias. Under dependence
 shifted (mean `r zbe_rng(40)` at $G = 40$ and `r zbe_rng(100)` at $G = 100$, per dependent error
 process, averaged over the signal levels; SD `r f(zba(TRUE, 100, "z_sd_cl2"), 2)` at $G = 100$).
 
-The covariance-components runs (Appendix A.6 of the paper) add a diagnostic. Fixing the smoothing
+The covariance-components runs (Appendix A.6) add a diagnostic. Fixing the smoothing
 parameters at their typical value raises the coverage of binary $\gamma(t)$ under independent errors at $G = 40$ from
 `r f(abv("iid", "gamma", "cl2e_b"), 2)` to `r f(abv("iid", "gamma", "fix_cl2e_b"), 2)`, and binary
 $\alpha(t)$ under smooth errors from `r f(abv("fpc", "alpha", "cl2e_b"), 2)` to
@@ -301,7 +302,7 @@ $\alpha(t)$ under smooth errors from `r f(abv("fpc", "alpha", "cl2e_b"), 2)` to
 smoothing parameters). For $\gamma(t)$, and for $\alpha(t)$ under dependence, a large part of the
 shortfall therefore looks like variability of the selected smoothing parameters, which CL2 ignores;
 for $\alpha(t)$ under independent errors, it remains unexplained. Satterthwaite degrees of freedom
-widen these intervals only slightly (Appendix A.7 of the paper), so they cannot compensate for a standard
+widen these intervals only slightly (Appendix A.7), so they cannot compensate for a standard
 error that is too small by about a fifth.
 
 ```{r t-s2-z-1}
@@ -452,7 +453,7 @@ satx_cov <- \(g) mean(satx_con$diff[satx_con$G == g])
 satx_wr <- \(g) mean(satx_con$width_ratio[satx_con$G == g])
 ```
 
-REML + CL2 intervals with the per-point Satterthwaite critical value of Appendix A.7 of the paper were
+REML + CL2 intervals with the per-point Satterthwaite critical value of Appendix A.7 were
 computed from the stored REML fits for every synthetic setting outside the main factorial
 (`r satx_n` settings, including the settings with 20 curves and those with a zero surface) and for the plasmode
 combinations with curve flips (one independent random sign per residual curve; S2.1). Paired with the normal critical value on the same replicates, the
@@ -466,7 +467,7 @@ table below): the mean of misregistered count responses, and, for binary respons
 $\alpha(t)$ or the scalar-covariate effect $\gamma(t)$ in the
 `r paste(satx_lowb, collapse = ", ")` settings. For misregistered count and binary responses, only the mean is
 scored, here as in the main study: the targets of their coefficient functions on the observed clock are
-link-scale approximations, not exact (Appendix B.1 of the paper). The per-point degrees of freedom (second table below) are
+link-scale approximations, not exact (Appendix B.1). The per-point degrees of freedom (second table below) are
 about a third of $G - 1$ for the mean, $\beta(s,t)$ and $\gamma(t)$ in every synthetic setting and larger for
 $\alpha(t)$; on the plasmode data, they spread more.
 
@@ -494,7 +495,7 @@ nul_diff <- with(null_other, reml_cl2[!is.na(core)] - core[!is.na(core)])
 ```
 
 The zero-surface settings set $\beta(s,t) \equiv 0$ in the smooth-truth setting at the default signal
-(Appendix B.1 of the paper). The share of grid points at which a pointwise 95% interval excludes zero
+(Appendix B.1). The share of grid points at which a pointwise 95% interval excludes zero
 estimates the pointwise false-positive rate, nominally 0.05 (first table). Under smooth errors,
 REML + CL2 has a rate of `r rng(nsv("reml_cl2"), 3)` with the normal critical value, `r rng(nsv("reml_cl2_t"), 3)` with $t_{G-1}$ and
 `r rng(nsv("reml_cl2_satt"), 3)` with the Satterthwaite critical value. The model-based intervals have
@@ -917,7 +918,7 @@ under covariate-dependent variance, and in the plasmode study: with the midpoint
 parameters at the geometric mean of the REML and NCV values) and REML
 residuals, it covers the mean at `r rng(ar1_v("mean"))` and $\beta$ at `r rng(ar1_v("beta"))` across the
 nine datasets. The median fit time is `r f(median(TIMING$fit_time[TIMING$method == "AR1"]), 0)` s against
-`r f(median(TIMING$fit_time[TIMING$method == "REML"]), 1)` s for REML (Appendix C of the paper).
+`r f(median(TIMING$fit_time[TIMING$method == "REML"]), 1)` s for REML (Appendix C).
 
 ```{r t-s4-ar1}
 #| output: asis
@@ -982,7 +983,7 @@ GLS with the raw covariance undercovers everywhere
 the raw covariance of fewer curves than grid points is a poor, singular estimate. The percentile
 bootstrap covers $\beta$ at `r rng(cmp_cv("boot_pct", "beta", "plasmode"))` on the plasmode data with
 intervals `r f(geo(comp_cov$width_rel[comp_cov$arm == CMP_ARMS[["boot_pct"]] & comp_cov$estimand == ESTIMAND_LABELS[["beta"]] & comp_cov$setting == "plasmode"]), 2)`
-times as wide as REML + CL2's, at the cost of 199 refits (Appendix C of the paper).
+times as wide as REML + CL2's, at the cost of 199 refits (Appendix C).
 
 *As estimators*, the random curve effect and GLS (FPCA) remove most of REML's excess error. Their mean squared error
 for $\beta$ relative to the NCV fit's (geometric mean over settings) is
@@ -1028,7 +1029,7 @@ clusters) applies to the whitened fit; it does not need $\hat{\boldsymbol\Sigma}
 GLS-FPCA + CL2 is CL2 on the GLS fit with the FPCA covariance, pcre + CL2 is CL2 on the fit with the
 random curve effect (`pcre()`). The comparison uses replicates 1--100, where all constructions
 exist; one pcre + CL2 replicate failed in a singular value decomposition and is left out for that
-construction only. The eigenvalue floor of the leverage adjustment (Appendix A.2 of the paper) bound in no
+construction only. The eigenvalue floor of the leverage adjustment (Appendix A.2) bound in no
 GLS fit and, among the pcre fits, only on the running data, there in `r floor_tab$floored[1]` of
 `r floor_tab$reps[1]` replicates with all subjects and in `r floor_tab$floored[2]` of `r floor_tab$reps[2]`
 with 40, so pcre + CL2 on that dataset depends on the floor. In the four synthetic Gaussian settings with dependent errors, GLS-FPCA + CL2 covers $\beta(s,t)$ at
@@ -1062,7 +1063,7 @@ stab(ca_tab |> mutate(setting = recode(setting, `synthetic, dependent` = "syn. d
 This section collects approaches that did not work: intervals centered at the curve-blocked NCV
 estimate, a corrected version of mgcv's neighborhood covariance for NCV fits, and a
 smoothing-parameter uncertainty term for REML + CL2. Each approach is given as method, derivation, result and reason. The notation is that of §2 and
-Appendix A of the paper: $\mathbf W$ holds the working weights including $1/\phi$,
+Appendix A: $\mathbf W$ holds the working weights including $1/\phi$,
 $\mathbf S = \sum_k(\lambda_k/\phi)\mathbf S_k$, $\mathbf V_p = (\mathbf X^\top\mathbf W\mathbf X + \mathbf S)^{-1}$
 and $\mathbf V_e = \mathbf V_p\mathbf X^\top\mathbf W\mathbf X\mathbf V_p$. In addition,
 $\mathbf F = \mathbf X^\top\mathbf W\mathbf X + \mathbf S = \mathbf V_p^{-1}$ is the penalized Hessian,
@@ -1240,8 +1241,7 @@ $$
 \qquad
 \mathbf I - \mathbf A = \mathbf V_p(\mathbf F - \mathbf X^\top\mathbf W\mathbf X) = \mathbf V_p\mathbf S ,
 $$
-and the bias is $-(\mathbf I - \mathbf A)\boldsymbol\theta = -\mathbf V_p\mathbf S\boldsymbol\theta$ (Appendix A.3 of
-the paper). Twicing applies the estimated bias map to the estimate,
+and the bias is $-(\mathbf I - \mathbf A)\boldsymbol\theta = -\mathbf V_p\mathbf S\boldsymbol\theta$ (Appendix A.3). Twicing applies the estimated bias map to the estimate,
 $\tilde{\boldsymbol\theta} = \hat{\boldsymbol\theta} + (\mathbf I - \mathbf A)\hat{\boldsymbol\theta} = (2\mathbf I - \mathbf A)\hat{\boldsymbol\theta}$,
 with $\mathrm E\tilde{\boldsymbol\theta} = (2\mathbf I - \mathbf A)\mathbf A\boldsymbol\theta = \{\mathbf I - (\mathbf I - \mathbf A)^2\}\boldsymbol\theta$.
 Repeating the step $m$ times gives
@@ -1325,7 +1325,7 @@ the first-order cross term between the coefficient and the smoothing-parameter i
 *Derivation: the first-order term.* Let $\hat{\boldsymbol\theta}(\boldsymbol\rho)$ be the penalized fit at
 fixed $\boldsymbol\rho$ and $\hat{\boldsymbol\rho}$ the selected value with limit $\boldsymbol\rho_0$.
 Implicit differentiation of the estimating equation $\sum_i\mathbf u_i(\hat{\boldsymbol\theta}) = \mathbf S\hat{\boldsymbol\theta}$
-(Appendix A.1 of the paper) in $\rho_k$ gives $-\mathbf F\,\partial\hat{\boldsymbol\theta}/\partial\rho_k - \dot{\mathbf S}_k\hat{\boldsymbol\theta} = \mathbf 0$,
+(Appendix A.1) in $\rho_k$ gives $-\mathbf F\,\partial\hat{\boldsymbol\theta}/\partial\rho_k - \dot{\mathbf S}_k\hat{\boldsymbol\theta} = \mathbf 0$,
 so the columns of $\mathbf J = \partial\hat{\boldsymbol\theta}/\partial\boldsymbol\rho^\top$ are
 $\mathbf J_k = -\mathbf V_p\dot{\mathbf S}_k\hat{\boldsymbol\theta}$ (mgcv's `db.drho`). To first order,
 $$
@@ -1629,7 +1629,7 @@ errors, $G = 100$, default signal; replicates 1--`r max(JF_S$n_rep)`) and in the
 is predicted from the fit with a set $\alpha(n)$ of observations dropped. For each $n$, mgcv computes
 the change of the coefficients when $n$ alone is left out, $\mathbf d_n = \hat{\boldsymbol\theta}_{-n} - \hat{\boldsymbol\theta}$,
 by one Newton step at the selected $\boldsymbol\lambda$, multiplied by $\{(N - 1)/N\}^{0.4}$. To first
-order, $\mathbf d_n \approx -\mathbf V_p\tilde{\mathbf x}_nz_n$ (Appendix A.1 of the paper). The
+order, $\mathbf d_n \approx -\mathbf V_p\tilde{\mathbf x}_nz_n$ (Appendix A.1). The
 neighborhood-aware estimator is
 $$
 \hat{\mathbf V}_{\mathrm{nei}} = \frac{N}{N - \tau}\sum_{n=1}^N\tilde{\mathbf d}_n\Bigl(\sum_{m \in \alpha(n)}\tilde{\mathbf d}_m\Bigr)^{\!\top}
@@ -1677,8 +1677,7 @@ smoothing parameters (largest difference in $\log\lambda$: `r f(max(JF_PW$max_ab
 `jackfix_vcov()` of the block fit reproduces its $\mathbf V_p$ and $\mathbf V_c$ to a relative difference of
 `r sprintf("%.1e", max(JF_PW$reldiff_Vp, JF_PW$reldiff_Vc))`. The per-observation fit took
 `r f(JF_PW$time_pointwise_fit, 0)` s against `r f(JF_PW$time_block_fit, 0)` s for the block fit (one fit each, timed
-in a separate run, not comparable with the benchmark times of Appendix C of
-the paper). The NCV and
+in a separate run, not comparable with the benchmark times of Appendix C). The NCV and
 REML estimates and CL2 standard errors of the re-evaluation reproduce the study's records (largest
 absolute difference `r sprintf("%.0e", max(JF_CRN[, c("est_NCV", "se_cl2_NCV", "est_REML", "se_cl2_REML")]))`).
 No replicate fit failed (`r sum(JF_FAIL$n_fail)` failures).
@@ -2016,14 +2015,14 @@ stab(ck[, c("file", "sha256")] |> mutate(file = recode(file, `mgcv_1.9-5.tar.gz`
 simulation from `summaries/final/` (coverage, mean squared error, relative error, EDF, timing) and the
 studentized-error and design-effect tables computed from the replicate records; the plasmode study
 from `summaries/plasmode/`; NCV-centered intervals widened by the NCV–REML difference from `summaries/hybrid/`;
-Appendix A.6 of the paper (covariance components) from `ablation/summaries/`; S1.9 from
-`ffpc-pilot/ffpc-lrz-summary.csv` and `ffpc-pilot/ffpc-pilot-summary.csv`; Appendix A.7 of the paper, S1.7, S1.10 and the Satterthwaite results of S1.2 and S2.1 from `satterthwaite/summaries/`; the 20-curve and zero-surface settings (S1.2, S1.8) from `small-g-null/summaries/`; S3.2 from
+Appendix A.6 (covariance components) from `ablation/summaries/`; S1.9 from
+`ffpc-pilot/ffpc-lrz-summary.csv` and `ffpc-pilot/ffpc-pilot-summary.csv`; Appendix A.7, S1.7, S1.10 and the Satterthwaite results of S1.2 and S2.1 from `satterthwaite/summaries/`; the 20-curve and zero-surface settings (S1.2, S1.8) from `small-g-null/summaries/`; S3.2 from
 `comparators/summaries/`; S3.3 from `competitors/fgee/summaries/`; S4.1 (d)--(g) from
 `ncv-rbc/summaries/` (including the `combo2-*` files for (e)--(g)) and `lambda-correction/summaries-ncv*/`; S4.2 from `ncv-jack-recheck/` and `ncv-jack-recheck/summaries/`; S4.3 from
 `lambda-correction/summaries/` and `summaries-plasmode/`; S5.1 from `misspec/summaries/`.
 
 *Data.* The DTI, running, gait, 8-lead ECG, ocean, weather and electricity data are public (sources in
-Appendix B.2 of the paper). The two cardiology datasets are patient and volunteer data that cannot be
+Appendix B.2). The two cardiology datasets are patient and volunteer data that cannot be
 shared; only aggregate results are reported, so their plasmode results cannot be reproduced from public
 data. The replicate records behind the summary files, without those of the cardiology datasets, are
 available at <https://doi.org/10.5281/zenodo.23916388>.
@@ -2071,37 +2070,37 @@ vtab(.v$ptab |> mutate(dataset = as.character(dataset)) |> select(dataset, rel_r
 
 ```{r v-s1-beta}
 #| output: asis
-vtab(.s1$beta, "Paper, Appendix A.6, covariance components, $\\beta(s,t)$: grid-averaged coverage of nominal 95% pointwise intervals, main factorial settings at the default signal level.", group = c("family", "error"))
+vtab(.s1$beta, "Appendix A.6, covariance components, $\\beta(s,t)$: grid-averaged coverage of nominal 95% pointwise intervals, main factorial settings at the default signal level.", group = c("family", "error"))
 ```
 
 ```{r v-s1-mean}
 #| output: asis
-vtab(.s1$mean, "Paper, Appendix A.6, covariance components, mean: grid-averaged coverage of nominal 95% pointwise intervals, main factorial settings at the default signal level.", group = c("family", "error"))
+vtab(.s1$mean, "Appendix A.6, covariance components, mean: grid-averaged coverage of nominal 95% pointwise intervals, main factorial settings at the default signal level.", group = c("family", "error"))
 ```
 
 ```{r v-s1-ag}
 #| output: asis
-vtab(.s1$alpha_gamma, "Paper, Appendix A.6, covariance components, $\\alpha(t)$ and $\\gamma(t)$: grid-averaged coverage of nominal 95% pointwise intervals, main factorial settings at the default signal level.", group = c("family", "error"),
+vtab(.s1$alpha_gamma, "Appendix A.6, covariance components, $\\alpha(t)$ and $\\gamma(t)$: grid-averaged coverage of nominal 95% pointwise intervals, main factorial settings at the default signal level.", group = c("family", "error"),
   col.names = c("family", "error", "G", rep(c("model", "CR1", "CL2", "fixed λ"), 2)), header = c(" " = 3, "α(t)" = 4, "γ(t)" = 4))
 ```
 
 ```{r v-s1-ct}
 #| output: asis
-vtab(.s1$contrasts, "Paper, Appendix A.6, covariance components: paired coverage differences in percentage points, averaged over families and over the mean and $\\beta(s,t)$, by errors and $G$; in brackets the range of the per-setting paired Monte Carlo SEs (each from the replicate-level differences of one setting and estimand).",
+vtab(.s1$contrasts, "Appendix A.6, covariance components: paired coverage differences in percentage points, averaged over families and over the mean and $\\beta(s,t)$, by errors and $G$; in brackets the range of the per-setting paired Monte Carlo SEs (each from the replicate-level differences of one setting and estimand).",
   col.names = c("contrast", "G = 40", "G = 100", "G = 40", "G = 100"), header = c(" " = 1, "independent" = 2, "dependent" = 2))
 ```
 
 ```{r v-sat}
 #| output: asis
 vtab(sat_tab |> arrange(desc(dependence), G, match(family, c("Gaussian", "Poisson", "binary")), match(estimand, .est)),
-  "Paper, Appendix A.6, critical values for REML + CL2: grid-averaged coverage (q05) and width relative to the normal critical value, by dependence, number of curves $G$, family and estimand; means over the error processes of the main factorial at the default signal level, 200 replicates. Satterthwaite: per-point degrees of freedom for the sandwich part; incl. Vp - Ve: degrees of freedom for the full Bayesian CL2 variance.",
+  "Appendix A.6, critical values for REML + CL2: grid-averaged coverage (q05) and width relative to the normal critical value, by dependence, number of curves $G$, family and estimand; means over the error processes of the main factorial at the default signal level, 200 replicates. Satterthwaite: per-point degrees of freedom for the sandwich part; incl. Vp - Ve: degrees of freedom for the full Bayesian CL2 variance.",
   long = TRUE, font = 7.5, group = c("dependence", "G", "family"))
 ```
 
 ```{r v-time}
 #| output: asis
 vtab(.v$time_tab |> mutate(across(c(median, q25, q75, q90, max), \(x) signif(x, 3))), digits = 2,
-  "Paper, Appendix C, computing time in seconds per fit or per covariance, by method and data source (A: local benchmark, Gaussian, $G = 100$, $D = 61$; B: comparator runs, Gaussian synthetic settings and plasmode datasets with independent source curves; C: main-factorial settings; D: plasmode data). n: number of timed fits or covariances.",
+  "Appendix C, computing time in seconds per fit or per covariance, by method and data source (A: local benchmark, Gaussian, $G = 100$, $D = 61$; B: comparator runs, Gaussian synthetic settings and plasmode datasets with independent source curves; C: main-factorial settings; D: plasmode data). n: number of timed fits or covariances.",
   col.names = c("method", "data", "n", "median", "25%", "75%", "90%", "max"))
 ```
 

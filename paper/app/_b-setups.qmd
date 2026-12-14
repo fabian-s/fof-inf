@@ -2,7 +2,7 @@
 
 ## Simulation design
 
-The data follow the model in @eq-model with $i = 1, \dots, G$ curves. Responses are generated on a
+The data follow the model in Equation 2 of the paper with $i = 1, \dots, G$ curves. Responses are generated on a
 grid of 241 points in $t \in [0, 1]$ and subsampled to $D = 61$ (default) or 241 points; the
 functional covariate is observed on 51 points in $s \in [0, 1]$:
 $X_i(s) = \xi_{i0} + \sum_{k=1}^{29} \xi_{ik}\sqrt 2 \cos(k\pi s)$ with independent
@@ -112,7 +112,7 @@ gap of NCV + CL2 over estimands and error processes. The model-based NCV interva
 and `r f(cflag("reml_cl2", FALSE), 3)` in the same two groups, so part of the gap may reflect harder data. The flag is not randomly
 assigned and the comparison is descriptive.
 
-Low-smoothing NCV fits (@sec-res-estimation) were examined in the main factorial and in the settings with denser
+Low-smoothing NCV fits (Section 4.1 of the paper) were examined in the main factorial and in the settings with denser
 grids, other families, rough truths, AR(1) errors and misregistration (`r lowsm("n_cells", "independent") + lowsm("n_cells") + sum(LOWSM_WARP$n_cells)` settings with 40 or 100 curves), with the tail defined on the first surface penalty.
 Under dependence, apart from misregistration, cutoffs of $e^4$ and $e^2$ give `r f(100 * lowsm("share_low", thr = 4), 0)`% and `r f(100 * lowsm("share_low", thr = 2), 0)`% of NCV fits, and applying the $e^3 \approx 20$ cutoff to either penalty
 gives `r f(100 * lowsm("share_low_either"), 1)`%. Under misregistration, NCV's smoothing parameters are the more variable

@@ -25,7 +25,9 @@ format:
     number-sections: true
     fig-width: 6.5
     fig-height: 3.5
-    geometry: margin=2.5cm
+    geometry: margin=1in
+    fontsize: 12pt
+    linestretch: 1.45
     pdf-engine: xelatex
     mainfont: LibertinusSerif-Regular.otf
     mainfontoptions:
@@ -48,6 +50,8 @@ format:
           {\small Munich Center for Machine Learning (MCML)}\\
           {\small \texttt{fabian.scheipl@stat.uni-muenchen.de} \quad ORCID: 0000-0001-8172-3603}}}
         \usepackage{float}
+        \AtBeginDocument{\setstretch{1.45}}
+        \renewenvironment{abstract}{\begin{center}\textbf{Abstract}\end{center}\noindent\ignorespaces}{\par\bigskip}
 bibliography: paper.bib
 link-citations: true
 execute:
@@ -161,7 +165,8 @@ smoothing-bias allowance and Satterthwaite degrees of freedom, and implement it 
 (iii) Our evaluation reports estimation error, width, detection of non-zero effects
 and false detections of a zero effect next to coverage, in synthetic and real-data-based settings of varying sizes and noisiness.
 (iv) We report negative results on intervals centered at the NCV estimate and on other attempted
-remedies in the supplement.
+remedies (@sec-res-other; details in the supplement). Appendices A to C and Supplement S1 to S7, which we cite throughout, are separate
+files of the supplementary materials.
 
 *Related work.* Within-curve dependence can be modeled directly: by functional mixed models with
 structured residual covariance [@MorrisCarroll2006; @MeyerCoullVersaceCinciripiniMorris2015], by
@@ -355,7 +360,7 @@ In @sec-results, both are REML to NCV.
 #| label: tbl-constructions
 #| tbl-cap: "Principal interval constructions. Covariance, bias-allowance and critical-value variants are specified in Appendix A.6; comparator and NCV-centered constructions in Supplement S3 and S4. All CL2 variants cluster by curve, use the penalized bread $\\mathbf V_p$ and include the allowance $\\mathbf V_p - \\mathbf V_e$ unless called frequentist. Full block: $\\mathbf R_i$ of Equation 5; shortcut: $\\mathbf R_i \\approx \\mathbf I - \\tilde{\\mathbf H}_{ii}$."
 ltab(constructions, col.names = c("interval", "fit", "covariance", "critical value", "evaluated in"), align = "lllll") |>
-  kableExtra::kable_styling(font_size = 8, latex_options = "hold_position")
+  kableExtra::kable_styling(font_size = 8, latex_options = c("hold_position", "scale_down"))
 ```
 
 # Simulation design {#sec-design}
@@ -378,7 +383,7 @@ factorial:
 
 - *independent*: $R(t,t') = \mathbb 1\{t = t'\}$;
 - *rough stationary*: $R(t,t') = 0.8\exp(-|t-t'|/0.089) + 0.2\,\mathbb 1\{t=t'\}$;
-- *smooth non-stationary*: the residual correlation of the DTI regression in refund (@fig-kernels in Appendix B.1).
+- *smooth non-stationary*: the residual correlation of the DTI regression in refund (Appendix B.1).
 
 The main factorial crosses these processes with the family, $G \in \{40, 100\}$ and the signal
 level at $D = 61$ grid points. Each extension changes one aspect of this design (Appendix B.1 lists the settings of every block): the main factorial with
@@ -498,7 +503,7 @@ and `r f(min(time_ratio("PCRE", "plasmode")), 1)`--`r f(max(time_ratio("PCRE", "
 ```{r}
 #| label: fig-coverage
 #| fig-cap: "Coverage of the mean and of $\\beta(s,t)$"
-#| fig-height: 4.9
+#| fig-height: 4.3
 #| fig-width: 5
 fig_coverage(fig1)
 ```
@@ -506,12 +511,12 @@ fig_coverage(fig1)
 ```{r}
 #| label: fig-satt
 #| fig-cap: "Normal and Satterthwaite critical values for REML + CL2"
-#| fig-height: 2.9
+#| fig-height: 2.6
 #| fig-width: 5
 fig_satt(m_sat_tab)
 ```
 
-Grid-averaged coverage of nominal 95% pointwise intervals, main factorial at the default signal level (dashed: 0.95). (a) By family (columns), error process, estimand and number of curves $G$ (rows). REML + CL2 and NCV + CL2 use the normal critical value; REML + CL2, Satterthwaite, is the recommended interval. Bars: $\pm 2$ Monte Carlo SE. NCV + CL2 is discussed in @sec-res-tradeoff. Coverage for $\alpha(t)$ and $\gamma(t)$: @fig-s1-alpha-gamma in Appendix A.6; summary over all settings: @fig-tradeoff-summary. (b) Dependent errors (mean over the two processes). Numbers at the right: width of the Satterthwaite interval relative to the normal one.
+Grid-averaged coverage of nominal 95% pointwise intervals, main factorial at the default signal level (dashed: 0.95). (a) By family (columns), error process, estimand and number of curves $G$ (rows). REML + CL2 and NCV + CL2 use the normal critical value; REML + CL2, Satterthwaite, is the recommended interval. Bars: $\pm 2$ Monte Carlo SE. NCV + CL2 is discussed in @sec-res-tradeoff. Coverage for $\alpha(t)$ and $\gamma(t)$: Appendix A.6; summary over all settings: @fig-tradeoff-summary. (b) Dependent errors (mean over the two processes). Numbers at the right: width of the Satterthwaite interval relative to the normal one.
 :::
 
 ## Intervals for the REML fit {#sec-res-intervals}
@@ -987,12 +992,20 @@ here. The evidence has the following limits.
 
 # Supplementary materials {.unnumbered}
 
-**Supplement:** Further results and derivations (PDF file): simulation study (S1), plasmode study (S2), comparators (S3),
+**Appendices A to C:** The appendices cited in the text as Appendix A.1 to C (PDF file). Appendix A derives the CL2
+covariance (scores and penalized bread, leverage adjustment, Bayesian and frequentist forms, extended families,
+asymptotic validity for fixed smoothing parameters, Satterthwaite degrees of freedom) and compares the
+covariance, allowance and critical-value variants, with coverage for intercepts and scalar effects (A.6).
+Appendix B gives the setups of the two studies: all simulation settings with error kernels and convergence
+diagnostics (B.1), the nine plasmode datasets (B.2) and the construction of the plasmode data (B.3).
+Appendix C reports computing times.
+
+**Supplement S1 to S7:** Further results and derivations (PDF file): simulation study (S1), plasmode study (S2), comparators (S3),
 intervals centered at the NCV fit and smoothing-parameter terms (S4), misspecified truths and basis size (S5),
 data and code (S6) and the values shown in the figures (S7).
 
 **Code and summary files:** The code of both studies and of all follow-up experiments, and the summary files
-from which the tables and figures of this paper and its supplement are computed, with a README (zip archive).
+from which the tables and figures of this paper and its supplementary files are computed, with a README (zip archive).
 
 # Data availability statement {.unnumbered}
 
@@ -1018,7 +1031,7 @@ work was obtained.
 
 # Use of generative AI {.unnumbered}
 
-All code and all text of this paper and its supplement were generated by large language models: Claude Opus 5.5
+All code and all text of this paper and its supplementary files were generated by large language models: Claude Opus 5.5
 and Claude Fable 5.1 (Anthropic) and ChatGPT models Sol and Astra, versions 5.6 and 6 (OpenAI). The study design,
 structural decisions and research directions were developed collaboratively between the author and these models.
 All text and all results were checked by the author, who takes full responsibility for the content.
@@ -1027,13 +1040,3 @@ All text and all results were checked by the author, who takes full responsibili
 
 ::: {#refs}
 :::
-
-```{=latex}
-\appendix
-```
-
-{{< include app/_a-cl2.qmd >}}
-
-{{< include app/_b-setups.qmd >}}
-
-{{< include app/_c-time.qmd >}}

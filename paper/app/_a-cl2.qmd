@@ -105,7 +105,7 @@ removes the residual shrinkage only approximately; it does not whiten correlated
 square root, which caps the inflation of any residual direction at a factor $10^3$. The floor binds
 only for curves whose data nearly determine a coefficient direction on their own. How often it
 bound in the REML and NCV fits of the two studies was not recorded. In the comparator runs
-(@sec-res-tradeoff), it bound in no GLS fit and, among the pcre fits, only on the running data,
+(Section 4.3 of the paper), it bound in no GLS fit and, among the pcre fits, only on the running data,
 there in `r floor_tab$floored[1]` of `r floor_tab$reps[1]` replicates with all subjects and in `r floor_tab$floored[2]` of `r floor_tab$reps[2]` with 40 subjects, so pcre + CL2 on
 that dataset depends on the floor. CR2 carries no
 factor $G/(G-1)$; we keep it. The factor and the uncentered scores of Appendix A.1 are each conservative at order $1/G$.
@@ -382,8 +382,8 @@ The degrees of freedom are smaller with heavy-tailed covariates or single curves
 covariates of our simulation do not include.
 
 The Satterthwaite intervals use the REML fits and CL2 covariances of Appendix A.6 (the `r n_distinct(SAT$cell)`
-main factorial settings at the default signal level, `r unique(SAT$n_rep)` replicates); @sec-res-intervals,
-@sec-plasmode-results and Supplement S1.2, S1.7 and S2.1 give them with 20 curves, in the extensions and on the
+main factorial settings at the default signal level, `r unique(SAT$n_rep)` replicates); Sections 4.2 and 5.2 of the paper
+and Supplement S1.2, S1.7 and S2.1 give them with 20 curves, in the extensions and on the
 plasmode data.
 
 The median
@@ -402,13 +402,13 @@ under dependence and `r rng(satv("satt", c(40, 100), "alpha", "independent", fam
 independent errors. For this term, the Satterthwaite degrees of freedom are large (the intervals widen
 by a factor of only `r rng(satv("satt", c(40, 100), "alpha", fam = "binomial", col = "wr"), 2)`), so the reference
 distribution cannot make up for a standard error that is too small under independent errors or for the
-additional shift of the studentized error under dependence (@sec-res-intervals, Supplement S1.4).
+additional shift of the studentized error under dependence (Section 4.2 of the paper, Supplement S1.4).
 
 Under independent errors, Satterthwaite intervals overcover $\beta$ further
 (`r rng(satv("satt", c(40, 100), "beta", "independent"))`). The variant whose degrees of freedom include
 $\mathbf V_p - \mathbf V_e$ lies between $t_{G-1}$ and the plain Satterthwaite reference.
 
-*Non-Gaussian responses.* We use the same $\nu$ for all families (@sec-cl2), although its derivation
+*Non-Gaussian responses.* We use the same $\nu$ for all families (Section 2.3 of the paper), although its derivation
 assumes Gaussian errors. Let the entries of $\boldsymbol\varepsilon$ be independent standardized score
 contributions with excess kurtosis $\kappa_k$ (for Poisson responses, $\kappa_k = 1/\mu_k$), and let
 $\mathbf Q$ be the matrix with $G$ columns whose $i$th column holds $\mathbf q_i$ in the rows of curve $i$
