@@ -61,19 +61,14 @@ large language models; the study design, structural decisions and research direc
 collaboratively between me and these models.  I checked all text and all results and take full responsibility for the content.
 
 *Length and layout.* As agreed with the Editorial Coordinator, the manuscript is now set in 12 pt with a line
-spacing of 1.45, and the three appendices (20 single-spaced pages) have become a separate supplementary file.
-The manuscript has 41 pages: the main text with its figures and tables ends on page 34, and the required
-statements and the references take the remaining 7. As invited by the Editorial Coordinator, I explain why I ask you to consider it at this length.
+spacing of 1.45, and the three appendices have become a separate supplementary file. The main text with its
+figures and tables ends on page 34; the required statements and the references bring the manuscript to 41 pages.
 
-The main text reports estimation error, coverage and interval width together because the recommendation to
-fit twice needs all three. Under within-curve dependence, curve-blocked cross-validation usually estimates
-the coefficient surface more accurately, but intervals centered at that fit undercover; the recommended
-REML intervals cover close to nominal in most settings and are wider.
-
-I kept the main comparisons of both studies, the simulation and the study on nine real datasets, because they
-show where the advice applies. On the real datasets, which fit estimates the surface better depends on the fit that
-supplied the simulated truth, and the recommended intervals fall short for the surface on one dataset. The main text
-also summarizes the interval corrections that were tried and did not work, so that users need not try them again.
+I ask you to consider it at this length because the paper treats point estimation and uncertainty
+quantification jointly, and its central finding concerns their interplay: under within-curve dependence, the fit
+that estimates a coefficient surface more accurately is not the fit that yields calibrated intervals. The
+resulting recommendations are conditional, so the main text has to show where they hold and where they do not,
+in a simulation and on nine real datasets, and to note the interval corrections that failed.
 
 The two supplementary PDF files (126 pages) hold the derivation of the covariance, the full specification of both
 studies, the computing-time benchmark and the detailed results.
