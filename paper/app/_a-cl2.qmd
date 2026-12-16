@@ -111,8 +111,9 @@ that dataset depends on the floor. CR2 carries no
 factor $G/(G-1)$; we keep it. The factor and the uncentered scores of Appendix A.1 are each conservative at order $1/G$.
 At the estimate, the curve scores sum to $\mathbf S\hat{\boldsymbol\theta}$, so the uncentered meat adds about
 $\mathbf V_p\mathbf S\hat{\boldsymbol\theta}\hat{\boldsymbol\theta}^\top\mathbf S\mathbf V_p/G$ to the covariance, a plug-in
-for the squared smoothing bias divided by $G$. @Youngman2026 instead centers the cluster scores by giving each
-cluster the share $\mathbf S\hat{\boldsymbol\theta}/G$ of the penalty, so that they sum to zero. We keep the factor and the uncentered scores because, under dependence, the leverage adjustment removes the
+for the squared smoothing bias divided by $G$. The plain cluster sandwich of @Youngman2026 instead includes in
+each cluster's score the share $-\mathbf S\hat{\boldsymbol\theta}/G$ of the penalty, so that the scores sum to zero; his
+one-step jackknife centers the leave-cluster-out coefficient changes. We keep the factor and the uncentered scores because, under dependence, the leverage adjustment removes the
 residual shrinkage only approximately and CL2's standard error is short even with them (Appendix A.6); their separate
 contributions were not evaluated. The factor inflates frequentist CL2 standard errors by
 `r f(100 * (sqrt(40 / 39) - 1), 1)`% at $G = 40$ and `r f(100 * (sqrt(100 / 99) - 1), 1)`% at

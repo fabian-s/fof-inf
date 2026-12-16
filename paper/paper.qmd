@@ -172,9 +172,11 @@ cross-validation [@KrivobokovaKauermann2007]. Leaving out whole curves avoids mo
 dependence [@RiceSilverman1991], and neighborhood cross-validation [@Wood2024] makes this cheap. Such blocked
 cross-validation, with approximately independent clusters as folds, is an established remedy for dependent data
 [@RobertsEtAl2017]. For generalized additive extreme-value models of spatially dependent annual maxima,
-@Youngman2026 selects smoothing parameters by cross-validation with years as blocks, quantifies uncertainty
-with a year-clustered jackknife covariance and arrives at the same division of labor that we recommend:
-cross-validation for the estimate, REML for the intervals.
+@Youngman2026 selects smoothing parameters by cross-validation with years as blocks and quantifies uncertainty
+with a year-clustered jackknife covariance and a scaled allowance for smoothing bias. Where the additional smoothing
+lowers coverage at peaks, he suggests that cross-validation may be preferred for the estimate and REML with this
+covariance for the intervals, similar to our recommendation; his application reports intervals around the
+cross-validated fit.
 
 For inference, pointwise and simultaneous bands for functional means and for function-on-scalar and
 scalar-on-function models are well developed [@Degras2011; @GoldsmithGrevenCrainiceanu2013;
@@ -313,14 +315,16 @@ edf_g40 <- EDF |>
   pull(edf)
 ```
 
-The meat $\sum_i \mathbf U_i\mathbf U_i^\top$ has rank at most $G$, while the model has about 100 coefficients.
-In the dependent main-factorial settings with 40 curves, the REML fit uses a median of
-`r f(median(edf_g40), 0)` effective degrees of freedom (`r rng(edf_g40, 0)` over the settings), more than
-$G$ in `r sum(edf_g40 > 40)` of `r length(edf_g40)` settings. For contrasts outside the span of the curve scores, the variance part of @eq-cl2 is zero and only the
-allowance $\mathbf V_p - \mathbf V_e$ contributes, as @Youngman2026 notes for cluster sandwiches of penalized
-fits. With few curves, the allowance therefore also stands in for variance that the meat cannot represent, and
-the meat's estimate of any contrast's variance rests on few independent pieces, which the
-Satterthwaite degrees of freedom below account for.
+The meat $\sum_i \mathbf U_i\mathbf U_i^\top$ has rank at most $G$, while the model has about 100 coefficients, so
+with fewer curves than coefficients the variance part of @eq-cl2 is singular: for a contrast $\mathbf a$, it is
+$\frac{G}{G-1}\sum_i(\mathbf a^\top\mathbf V_p\mathbf U_i)^2$, which vanishes for $\mathbf a$ orthogonal to all
+$\mathbf V_p\mathbf U_i$ [cf. @Youngman2026]. These directions change from replicate to replicate, so a fixed pointwise
+contrast generally receives a positive estimated variance, but that estimate is a sum of only $G$ squared terms,
+which the Satterthwaite degrees of freedom below account for. In any direction, the allowance
+$\mathbf V_p - \mathbf V_e$ adds a prior-averaged term for squared smoothing bias. For comparison, the REML fit in
+the dependent main-factorial settings with 40 curves uses a median of `r f(median(edf_g40), 0)` effective degrees
+of freedom (`r rng(edf_g40, 0)` over the settings), more than $G$ in `r sum(edf_g40 > 40)` of
+`r length(edf_g40)` settings.
 
 *Satterthwaite degrees of freedom.* For any contrast $\mathbf a^\top\boldsymbol\theta$, the variance
 part of @eq-cl2 is a sum of squares $\sum_i (\mathbf q_i^\top\mathbf z_i)^2$ with
@@ -480,12 +484,12 @@ heavier tail: `r f(100 * rs("mean", "dependent", "reml_cl2", "gt1"), 1)`% of rep
 `r f(100 * rs("mean", "dependent", "ncv_cl2", "gt1"), 1)`% for NCV, with smaller differences for $\alpha(t)$
 (`r f(100 * rs("alpha", "dependent", "reml_cl2", "gt1"), 1)`% and `r f(100 * rs("alpha", "dependent", "ncv_cl2", "gt1"), 1)`%) and $\gamma(t)$
 (`r f(100 * rs("gamma", "dependent", "reml_cl2", "gt1"), 1)`% and `r f(100 * rs("gamma", "dependent", "ncv_cl2", "gt1"), 1)`%).
-The modest gain for $\alpha(t)$ agrees with @Youngman2026, whose smooths of a covariate shared by all
-independent clusters (locations observed in every year) are structurally functional intercepts: there,
-year-blocked cross-validation reduced the root mean squared error of REML's return-level estimates by 7% to 9%.
-The large gain for $\beta(s,t)$ is thus specific to terms whose estimation weights the residual curves by a
-covariate. That study has no independent-error control, so it does not separate the effect of the dependence
-from that of smooth truths noted above.
+By analogy, the smooths of @Youngman2026 vary over locations shared by all independent clusters (years), much
+as a functional intercept varies over a $t$-grid shared by all curves. For annual maxima, year-blocked
+cross-validation there reduced the root mean squared error of REML's 100-year return levels, a nonlinear function
+of the fitted parameters, by 7% to 9%, a gain of similar size to ours for $\alpha(t)$. That study has no
+independent-error control, so it does not separate the effect of the dependence from that of smooth truths noted
+above.
 
 *Stability of the smoothing parameters.* GCV can have multiple minima and more variable smoothing
 parameters than REML [@ReissOgden2009], and prediction-error criteria occasionally undersmooth
@@ -718,10 +722,12 @@ We also evaluated the following constructions.
   undercovers $\beta$ (`r f(mean(jfp("jk_nei")), 2)` on average; NCV + CL2 `r f(mean(jfp("ncv_cl2")), 2)`,
   REML + CL2 `r f(mean(jfp("reml_cl2")), 2)`). Residual smoothing bias of the NCV estimate is a plausible
   contributor; variance and tail errors are not excluded (Supplement S4.2). Its allowance for smoothing bias is
-  $\mathbf V_p - \mathbf V_e$ scaled up by the ratio of the traces of the dependence-aware and the working-model
-  covariance [@Wood2024]. @Youngman2026 uses the same scaling with a cluster jackknife at the cross-validated fit and
-  reports coverage of 0.92 in simulations of extreme-value models; on our real residual curves, this scaling did not
-  restore nominal coverage.
+  $\mathbf V_p - \mathbf V_e$ multiplied by the ratio of the trace of the unadjusted neighborhood sum to that of
+  $\mathbf V_e$, floored at 1 [@Wood2024]. @Youngman2026 applies the same scaling principle with the trace of his
+  cluster jackknife at the cross-validated fit. For nominal 95% intervals for 100-year return levels of annual maxima,
+  he reports location-averaged coverage of 0.92 with an unbounded upper tail, and 0.94 with a bounded tail (0.89 at
+  the locations with the highest return levels). On our real residual curves, this scaling did not restore nominal
+  coverage.
 - *A smoothing-parameter uncertainty term for REML + CL2* raises coverage of $\beta$ by
   `r rng_pp(tapply(lc$gain, lc$G, mean))` without improving the interval score (Supplement S4.3).
 - *An AR(1) working model* (`bam()` with AR(1) errors restarting at each curve, correlation profiled
@@ -974,8 +980,8 @@ and binary responses in the simulation, down to 20 curves, and for the surface o
 plasmode datasets, but it cannot improve the estimate it is centered on. The two remedies thus show the
 undersmoothing-versus-bias-correction tension of nonparametric inference
 [@Hall1992; @CalonicoCattaneoFarrell2018], here produced by the dependence, hence our recommendation to fit twice when the surface matters. @Youngman2026
-reached the same recommendation independently for extreme-value models of spatially dependent data, so it does not seem
-specific to functional regression. Intermediate amounts of smoothing between REML and NCV, global
+makes a similar, conditional suggestion for extreme-value models of spatially dependent data, so the tension does not
+seem specific to functional regression. Intermediate amounts of smoothing between REML and NCV, global
 tests of $\beta \equiv 0$ and simultaneous bands are the natural next steps, as is a wild cluster bootstrap critical value
 [@CameronGelbachMiller2008] for REML + CL2 with few curves; they were not studied
 here. The evidence has the following limits.
