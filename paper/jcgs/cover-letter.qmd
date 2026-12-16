@@ -60,18 +60,12 @@ nine datasets are patient and volunteer data; they and the records derived from 
 large language models; the study design, structural decisions and research directions were developed
 collaboratively between me and these models.  I checked all text and all results and take full responsibility for the content.
 
-*Length and layout.* As agreed with the Editorial Coordinator, the manuscript is now set in 12 pt with a line
-spacing of 1.45, and the three appendices have become a separate supplementary file. The main text with its
-figures and tables ends on page 34; the required statements and the references bring the manuscript to 41 pages.
+*Length and layout.* In the layout agreed on with the Editorial Coordinator, the main text with its figures and tables ends on page 34; the required statements and the references bring the manuscript to 41 pages. The three appendices have become a separate supplementary file.
 
-I ask you to consider it at this length because the paper treats point estimation and uncertainty
-quantification jointly, and its central finding concerns their interplay: under within-curve dependence, the fit
-that estimates a coefficient surface more accurately is not the fit that yields calibrated intervals. The
-resulting recommendations are conditional, so the main text has to show where they hold and where they do not,
-in a simulation and on nine real datasets, and to note the interval corrections that failed.
+I ask you to consider it at this length because the paper treats point estimation and uncertainty quantification jointly, and its central finding concerns their interplay: under within-curve dependence, the fit that estimates a coefficient surface more accurately is not the fit that yields calibrated intervals. The resulting recommendations are conditional, so the main text has to show where they hold and where they do not,
+in a simulation and on nine real datasets, and also describes the interval corrections that failed.
 
-The two supplementary PDF files (126 pages) hold the derivation of the covariance, the full specification of both
-studies, the computing-time benchmark and the detailed results.
+The two supplementary PDF files (126 pages) hold the derivation of the covariance, the full specification of the extensive studies that were conducted, the computing-time benchmark and detailed results with interpretations.
 
 The manuscript is not under consideration elsewhere and has not been published. A preprint is available as arXiv:2610.04677. I have no competing interests to declare.
 
